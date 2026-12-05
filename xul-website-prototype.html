@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>XUL | Your school, all in one place</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1c1c1c;--gold:#e6be63;--muted:#aaa;--line:#292929;--white:#f7f7f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#090909ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+.links{display:flex;gap:25px;color:#ccc;font-size:14px}.links a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);background:var(--gold);color:#111;padding:11px 18px;border-radius:9px;font-weight:800;cursor:pointer}
+.btn.secondary{background:transparent;color:var(--gold)}.menu{display:none;background:none;color:white;border:0;font-size:25px}
+.hero{padding:86px 0 70px;background:radial-gradient(ellipse at 80% 20%,#4a391c55,transparent 42%)}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-2px;margin:16px 0;max-width:760px}
+h1 span{color:var(--gold)}.lead{color:#bcbcbc;max-width:620px;font-size:18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.preview{background:linear-gradient(145deg,#1d1d1d,#101010);border:1px solid #383027;border-radius:20px;padding:22px;box-shadow:0 25px 80px #0008}
+.preview-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#67c58b;display:inline-block;margin-right:7px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.stat{background:#222;border-radius:12px;padding:17px}.stat small{color:#aaa}.stat strong{display:block;font-size:25px;color:var(--gold);margin-top:5px}
+.mini-list{margin-top:14px;background:#1c1c1c;padding:14px;border-radius:12px}.mini-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #303030;font-size:13px}.mini-row:last-child{border:0}
+section{padding:70px 0}.section-title{text-align:center;margin:0 auto 36px;max-width:650px}.section-title h2{font-size:34px;margin:8px 0}.section-title p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px}.ico{font-size:25px;color:var(--gold)}.card h3{margin:12px 0 6px}.card p{color:var(--muted);font-size:14px;margin:0}
+.demo{background:#101010;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.demo-shell{display:grid;grid-template-columns:230px 1fr;gap:16px;background:#111;border:1px solid var(--line);border-radius:18px;padding:15px}
+.side{background:#171717;border-radius:13px;padding:17px}.side .logo{font-size:22px}.side p{color:#888;font-size:12px}.role-btn{width:100%;text-align:left;background:transparent;border:0;color:#bbb;padding:11px;border-radius:8px;margin:3px 0;cursor:pointer}.role-btn.active,.role-btn:hover{background:#302817;color:var(--gold)}
+.dash{padding:15px}.dash-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.dash h3{font-size:24px;margin:0}.pill{font-size:12px;color:var(--gold);border:1px solid #66552e;border-radius:20px;padding:5px 10px}
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.dash-box{background:#1b1b1b;border:1px solid #292929;border-radius:12px;padding:15px}.dash-box small{color:#999}.dash-box strong{display:block;font-size:22px;margin-top:5px}
+.panel{background:#191919;border-radius:12px;padding:17px}.panel h4{margin:0 0 10px}.task{padding:10px 0;border-bottom:1px solid #303030;color:#ccc;font-size:14px}.task:last-child{border:0}
+.notice{font-size:13px;color:#b7a77f;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#888;font-size:13px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.demo-shell{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.side .logo,.side p{grid-column:1/-1}.links{display:none}.menu{display:block}.nav.open .links{display:flex;position:absolute;top:71px;left:0;right:0;background:#111;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}}
+@media(max-width:500px){.cards{grid-template-columns:1fr}.dash-grid{grid-template-columns:1fr}.hero{padding-top:58px}.dash{padding:4px}.side{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav" id="nav">
+<a class="logo" href="#">XUL.</a>
+<nav class="links"><a href="#about">About</a><a href="#features">Features</a><a href="#demo">Explore demo</a></nav>
+<div style="display:flex;gap:9px;align-items:center"><a class="btn secondary" href="#demo">Explore XUL</a><button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Open menu">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="about"><div class="wrap hero-grid">
+<div><div class="eyebrow">A smarter school experience</div><h1>Your school.<br><span>All in one place.</span></h1><p class="lead">XUL brings students, teachers, parents and school administrators together through one connected school management platform.</p><div class="actions"><a class="btn" href="#demo">Explore the dashboard</a><a class="btn secondary" href="#features">Discover features</a></div></div>
+<div class="preview"><div class="preview-top"><strong style="color:var(--gold);letter-spacing:1px">XUL OVERVIEW</strong><span style="font-size:12px;color:#aaa"><i class="dot"></i>Preview</span></div><div class="stats"><div class="stat"><small>Learning</small><strong>01</strong><small>Resources & homework</small></div><div class="stat"><small>Progress</small><strong>02</strong><small>Results & attendance</small></div><div class="stat"><small>Community</small><strong>03</strong><small>School announcements</small></div><div class="stat"><small>Planning</small><strong>04</strong><small>Timetables & calendar</small></div></div><div class="mini-list"><strong style="font-size:14px">Everything connected</strong><div class="mini-row"><span>Student portal</span><span style="color:var(--gold)">●</span></div><div class="mini-row"><span>Teacher portal</span><span style="color:var(--gold)">●</span></div><div class="mini-row"><span>Parent portal</span><span style="color:var(--gold)">●</span></div></div></div>
+</div></section>
+<section id="features"><div class="wrap"><div class="section-title"><div class="eyebrow">One platform, four portals</div><h2>Made for the whole school</h2><p>Give each member of the school community the tools and information they need.</p></div>
+<div class="cards">
+<div class="card"><div class="ico">🎓</div><h3>Students</h3><p>View results, check timetables, submit assignments and access learning materials.</p></div>
+<div class="card"><div class="ico">📚</div><h3>Teachers</h3><p>Manage classes, record attendance, share resources and communicate with students.</p></div>
+<div class="card"><div class="ico">🏠</div><h3>Parents</h3><p>Follow academic progress, attendance, school updates and teacher feedback.</p></div>
+<div class="card"><div class="ico">⚙️</div><h3>Administrators</h3><p>Manage school records, accounts, classes, subjects, results and announcements.</p></div>
+</div></div></section>
+<section class="demo" id="demo"><div class="wrap"><div class="section-title"><div class="eyebrow">Interactive preview</div><h2>Explore the XUL dashboards</h2><p>Select a role to preview the kind of workspace each user will have.</p></div>
+<div class="demo-shell"><aside class="side"><div class="logo">XUL.</div><p>DEMO WORKSPACE</p><button class="role-btn active" data-role="student">🎓 &nbsp; Student</button><button class="role-btn" data-role="teacher">📚 &nbsp; Teacher</button><button class="role-btn" data-role="parent">🏠 &nbsp; Parent</button><button class="role-btn" data-role="admin">⚙️ &nbsp; Administrator</button></aside>
+<div class="dash"><div class="dash-head"><div><div class="eyebrow" id="roleLabel">STUDENT PORTAL</div><h3 id="welcome">Welcome, Student</h3></div><span class="pill">DEMO PREVIEW</span></div>
+<div class="dash-grid"><div class="dash-box"><small id="metric1">Subjects</small><strong id="value1">8</strong></div><div class="dash-box"><small id="metric2">Assignments</small><strong id="value2">3</strong></div><div class="dash-box"><small id="metric3">Attendance</small><strong id="value3">96%</strong></div></div>
+<div class="panel"><h4 id="panelTitle">Your school updates</h4><div id="tasks"><div class="task">📅 Check your weekly timetable</div><div class="task">📝 Review pending assignments</div><div class="task">📢 Read the latest school announcement</div></div></div>
+<p class="notice">This is a demonstration only. The figures and activities are sample content, not real school records.</p>
+</div></div></div></section>
+</main>
+<footer><div class="wrap foot"><span><strong style="color:var(--gold)">XUL.</strong> Your school, all in one place.</span><span>© <span id="year"></span> XUL. All rights reserved.</span></div></footer>
+<script>
+const data={
+student:{label:'STUDENT PORTAL',welcome:'Welcome, Student',metrics:['Subjects','Assignments','Attendance'],values:['8','3','96%'],title:'Your school updates',tasks:['📅 Check your weekly timetable','📝 Review pending assignments','📢 Read the latest school announcement']},
+teacher:{label:'TEACHER PORTAL',welcome:'Welcome, Teacher',metrics:['My classes','Pending tasks','Resources'],values:['4','6','12'],title:'Teaching workspace',tasks:['📋 Record class attendance','📝 Review and mark assignments','📚 Upload learning materials']},
+parent:{label:'PARENT PORTAL',welcome:'Welcome, Parent',metrics:['Children','Updates','Attendance'],values:['1','4','96%'],title:'Your child’s school updates',tasks:['🎓 Review your child’s latest results','📅 Check the school timetable','📢 Read school announcements']},
+admin:{label:'ADMINISTRATOR PORTAL',welcome:'Welcome, Administrator',metrics:['Students','Teachers','Classes'],values:['520','34','18'],title:'School management',tasks:['👥 Review student registrations','📊 Manage examination records','📢 Publish a school announcement']}
+};
+document.querySelectorAll('.role-btn').forEach(btn=>btn.addEventListener('click',()=>{const d=data[btn.dataset.role];document.querySelectorAll('.role-btn').forEach(b=>b.classList.toggle('active',b===btn));document.getElementById('roleLabel').textContent=d.label;document.getElementById('welcome').textContent=d.welcome;['metric1','metric2','metric3'].forEach((id,i)=>document.getElementById(id).textContent=d.metrics[i]);['value1','value2','value3'].forEach((id,i)=>document.getElementById(id).textContent=d.values[i]);document.getElementById('panelTitle').textContent=d.title;document.getElementById('tasks').innerHTML=d.tasks.map(t=>'<div class="task">'+t+'</div>').join('')}));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
