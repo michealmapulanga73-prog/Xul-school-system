@@ -43,7 +43,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:#888;font-size:13px
 <body>
 <header><div class="wrap nav" id="nav">
 <a class="logo" href="#">XUL.</a>
-<nav class="links"><a href="#about">About</a><a href="#features">Features</a><a href="#demo">Explore demo</a></nav>
+<nav class="links"><a href="#about">About</a><a href="#features">Features</a><a href="#demo">Explore demo</a><a href="#student-login">Student login</a></nav>
 <div style="display:flex;gap:9px;align-items:center"><a class="btn secondary" href="#demo">Explore XUL</a><button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Open menu">☰</button></div>
 </div></header>
 <main>
@@ -58,6 +58,25 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:#888;font-size:13px
 <div class="card"><div class="ico">🏠</div><h3>Parents</h3><p>Follow academic progress, attendance, school updates and teacher feedback.</p></div>
 <div class="card"><div class="ico">⚙️</div><h3>Administrators</h3><p>Manage school records, accounts, classes, subjects, results and announcements.</p></div>
 </div></div></section>
+
+<section id="student-login" class="demo">
+<div class="wrap">
+<div class="section-title"><div class="eyebrow">Student access</div><h2>Student sign in</h2><p>Access your learning space using your registered school email.</p></div>
+<div style="max-width:470px;margin:auto;background:#141414;border:1px solid #383027;border-radius:18px;padding:25px">
+<form id="loginForm">
+<label for="studentEmail" style="display:block;margin:0 0 7px;color:#ddd;font-size:14px">School email</label>
+<input id="studentEmail" type="email" autocomplete="username" placeholder="student@school.edu" required style="width:100%;padding:13px;border-radius:9px;border:1px solid #444;background:#202020;color:white;margin-bottom:17px">
+<label for="studentPassword" style="display:block;margin:0 0 7px;color:#ddd;font-size:14px">Password</label>
+<div style="display:flex;gap:8px;margin-bottom:17px">
+<input id="studentPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required style="min-width:0;flex:1;padding:13px;border-radius:9px;border:1px solid #444;background:#202020;color:white">
+<button type="button" id="togglePassword" class="btn secondary" style="padding:8px 12px">Show</button>
+</div>
+<button type="submit" class="btn" style="width:100%">Sign in</button>
+<p id="loginMessage" role="status" style="font-size:13px;color:#e6be63;margin:14px 0 0"></p>
+</form>
+<p style="color:#999;font-size:12px;margin:18px 0 0">Preview only: sign-in is not connected to real accounts yet. Do not enter a real password. Secure authentication will be connected before launch.</p>
+</div></div></section>
+
 <section class="demo" id="demo"><div class="wrap"><div class="section-title"><div class="eyebrow">Interactive preview</div><h2>Explore the XUL dashboards</h2><p>Select a role to preview the kind of workspace each user will have.</p></div>
 <div class="demo-shell"><aside class="side"><div class="logo">XUL.</div><p>DEMO WORKSPACE</p><button class="role-btn active" data-role="student">🎓 &nbsp; Student</button><button class="role-btn" data-role="teacher">📚 &nbsp; Teacher</button><button class="role-btn" data-role="parent">🏠 &nbsp; Parent</button><button class="role-btn" data-role="admin">⚙️ &nbsp; Administrator</button></aside>
 <div class="dash"><div class="dash-head"><div><div class="eyebrow" id="roleLabel">STUDENT PORTAL</div><h3 id="welcome">Welcome, Student</h3></div><span class="pill">DEMO PREVIEW</span></div>
@@ -76,5 +95,10 @@ admin:{label:'ADMINISTRATOR PORTAL',welcome:'Welcome, Administrator',metrics:['S
 };
 document.querySelectorAll('.role-btn').forEach(btn=>btn.addEventListener('click',()=>{const d=data[btn.dataset.role];document.querySelectorAll('.role-btn').forEach(b=>b.classList.toggle('active',b===btn));document.getElementById('roleLabel').textContent=d.label;document.getElementById('welcome').textContent=d.welcome;['metric1','metric2','metric3'].forEach((id,i)=>document.getElementById(id).textContent=d.metrics[i]);['value1','value2','value3'].forEach((id,i)=>document.getElementById(id).textContent=d.values[i]);document.getElementById('panelTitle').textContent=d.title;document.getElementById('tasks').innerHTML=d.tasks.map(t=>'<div class="task">'+t+'</div>').join('')}));
 document.getElementById('year').textContent=new Date().getFullYear();
+
+const togglePassword=document.getElementById('togglePassword');
+togglePassword.addEventListener('click',()=>{const field=document.getElementById('studentPassword');const show=field.type==='password';field.type=show?'text':'password';togglePassword.textContent=show?'Hide':'Show'});
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('loginMessage').textContent='This is a visual preview only. Real student sign-in is not active yet; please do not enter real account details.'});
+
 </script>
 </body></html>
